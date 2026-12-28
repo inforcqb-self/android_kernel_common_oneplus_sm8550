@@ -24,7 +24,7 @@ jobs:
       - name: Install build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm bc bison flex libssl-dev libelf-dev libtfm-dev zstd cpio device-tree-compiler python3 python2 binutils binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi wget
+          sudo apt-get install -y clang lld llvm bc bison flex libssl-dev libelf-dev dwarves libtfm-dev zstd cpio device-tree-compiler python3 python2 binutils binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi wget
       - name: Download GCC and Clang in parallel
         run: |
           set -e
