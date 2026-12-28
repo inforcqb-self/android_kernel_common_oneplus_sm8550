@@ -15,6 +15,12 @@ jobs:
         with:
           ref: ${{ github.event.inputs.target_ref }}
           fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8550
+          ref: oneplus/sm8550_b_16.0.0_ace_2_pro
+          path: modules
+          fetch-depth: 1
       - name: Install build deps
         run: |
           sudo apt-get update
@@ -32,6 +38,16 @@ jobs:
           p3=$!
           wait $p1; wait $p2; wait $p3
           clang-aosp/bin/clang --version | head -1
+      - name: Overlay OnePlus vendor/oplus sources
+        run: |
+          set -e
+          rm -rf vendor/oplus
+          cp -a modules/vendor/oplus vendor/oplus
+          find . -type l -lname '*vendor/oplus/*' -print0 | while IFS= read -r -d '' l; do
+            t=$(readlink "$l"); rel=${t#*vendor/oplus/}; src="$PWD/vendor/oplus/$rel"
+            if [ -e "$src" ]; then rm -f "$l"; cp -a "$src" "$l"; else echo "MISSING $l"; fi
+          done
+          ls kernel/oplus_cpu/sched/Kconfig kernel/locking/oplus_locking/Kconfig
       - name: Build kernel
         run: |
           set -e
