@@ -41,6 +41,7 @@ jobs:
       - name: Overlay OnePlus vendor/oplus sources
         run: |
           set -e
+          mkdir -p vendor
           rm -rf vendor/oplus
           cp -a modules/vendor/oplus vendor/oplus
           find . -type l -lname '*vendor/oplus/*' -print0 | while IFS= read -r -d '' l; do
