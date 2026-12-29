@@ -56,7 +56,7 @@ jobs:
           set -e
           export PATH=$GITHUB_WORKSPACE/toolchains/clang-aosp/bin:$GITHUB_WORKSPACE/toolchains/gcc64/bin:$GITHUB_WORKSPACE/toolchains/gcc32/bin:$PATH
           make -s -j$(nproc) O=out ARCH=arm64 gki_defconfig
-          scripts/config --file out/.config --enable CONFIG_SCSI_UFSHCD_PCI
+          scripts/config --file out/.config --module CONFIG_SCSI_UFSHCD_PCI
           scripts/config --file out/.config --disable CONFIG_KASAN
           scripts/config --file out/.config --disable CONFIG_KASAN_INLINE
           scripts/config --file out/.config --disable CONFIG_KASAN_OUTLINE
@@ -77,7 +77,11 @@ jobs:
           scripts/config --file out/.config --disable CONFIG_STACKPROTECTOR_PER_TASK
           make -s -j$(nproc) O=out ARCH=arm64 olddefconfig
           make -j$(nproc) O=out ARCH=arm64 CC="clang" KCFLAGS="-Wno-error=frame-larger-than" CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- LD=ld.lld Image
+          make -j$(nproc) O=out ARCH=arm64 CC="clang" KCFLAGS="-Wno-error=frame-larger-than" CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- LD=ld.lld M=drivers/scsi/ufs modules
       - uses: actions/upload-artifact@v4
         with:
           name: qemu-ufs-kernel-image
-          path: out/arch/arm64/boot/Image
+          path: |
+            out/arch/arm64/boot/Image
+            out/drivers/scsi/ufs/ufshcd-pci.ko
+            out/drivers/scsi/ufs/ufshcd.ko
