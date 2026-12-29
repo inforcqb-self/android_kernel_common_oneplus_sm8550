@@ -72,6 +72,9 @@ jobs:
           scripts/config --file out/.config --disable CONFIG_LTO_CLANG_THIN
           scripts/config --file out/.config --disable CONFIG_CFI_CLANG
           scripts/config --file out/.config --disable CONFIG_SHADOW_CALL_STACK
+          scripts/config --file out/.config --disable CONFIG_STACKPROTECTOR
+          scripts/config --file out/.config --disable CONFIG_STACKPROTECTOR_STRONG
+          scripts/config --file out/.config --disable CONFIG_STACKPROTECTOR_PER_TASK
           make -s -j$(nproc) O=out ARCH=arm64 olddefconfig
           make -j$(nproc) O=out ARCH=arm64 CC="clang" KCFLAGS="-Wno-error=frame-larger-than" CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- LD=ld.lld Image
       - uses: actions/upload-artifact@v4
